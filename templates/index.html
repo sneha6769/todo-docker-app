@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do App</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+.container {
+    width: 350px;
+    margin: 50px auto;
+    background: white;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.task {
+    background: #eee;
+    padding: 10px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 8px;
+    border: none;
+    color: white;
+    border-radius: 4px;
+}
+
+.complete {
+    background: blue;
+}
+
+.delete {
+    background: red;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 To-Do App</h1>
+
+<form method="POST">
+<input name="task" placeholder="Enter task">
+<button style="background:green">Add</button>
+</form>
+
+
+{% for task in tasks %}
+
+<div class="task">
+
+<span>
+{% if task.done %}
+<s>{{task.name}}</s>
+{% else %}
+{{task.name}}
+{% endif %}
+</span>
+
+
+<div>
+
+<a href="/complete/{{loop.index0}}">
+<button class="complete">Complete</button>
+</a>
+
+<a href="/delete/{{loop.index0}}">
+<button class="delete">Delete</button>
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+
+</div>
+
+</body>
+</html>
